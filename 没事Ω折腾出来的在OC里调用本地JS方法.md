@@ -7,11 +7,17 @@ Welcome to the oc-JS wiki!
 
     
     JSContext *context = [[JSContext alloc] init];
+
     NSString *str = [[NSString alloc] initWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"SRSA" ofType:@"JS" ] encoding:NSUTF8StringEncoding error:nil];
     
     [context evaluateScript:str];
+
+//js接口里面要传的参数 用数组装着
     NSArray *arr = [[NSArray alloc] initWithObjects:servertime,nonce,pwdTf.text, nil];
-    
+    //在js里面找到GetRSA方法
     JSValue *func = context[@"GetRSA"];
+//转成字符串
     NSString *string = [[func callWithArguments:arr] toString];
+
+最后js里处理完返回的string 拿到结果啦
     return string;
